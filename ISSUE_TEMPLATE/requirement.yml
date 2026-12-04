@@ -1,0 +1,114 @@
+name: Requirement
+description: The parent issue for one InterHealth service. Work for the service goes in sub-issues under it.
+title: "[Requirement] "
+labels: ["requirement"]
+# To add new issues straight to the project, uncomment the next line and set the org name and project number
+# (the number is at the end of the project's URL, e.g. .../projects/1).
+# projects: ["ORG-NAME/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One requirement issue per service. Link the service's documents (requirements.md, openapi.yaml, data-model.md, integration.md) below, then add the work as sub-issues.
+  - type: dropdown
+    id: module
+    attributes:
+      label: Module
+      options:
+        - Core
+        - HWMS
+        - EMR
+        - Platform
+    validations:
+      required: true
+  - type: dropdown
+    id: service
+    attributes:
+      label: Service
+      options:
+        - Identity
+        - Service Registry
+        - File
+        - Notification
+        - Payment
+        - Audit & Consent
+        - Licensing
+        - Recruitment
+        - Examination
+        - Education
+        - EMR
+        - Shell
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What the service does
+      description: Two or three sentences on its purpose and scope.
+    validations:
+      required: true
+  - type: textarea
+    id: roles
+    attributes:
+      label: Users and roles
+      description: Who uses it, and the roles it needs (named module:role, e.g. hwms:registrar).
+      placeholder: |
+        - hwms:applicant: applies for and renews a licence
+        - hwms:council-officer: reviews applications
+    validations:
+      required: true
+  - type: textarea
+    id: flows
+    attributes:
+      label: Main flows
+      description: Each flow step by step.
+      placeholder: |
+        1. Apply for a licence: ...
+        2. Review an application: ...
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Business rules and validations
+  - type: checkboxes
+    id: core
+    attributes:
+      label: Core services it uses
+      options:
+        - label: Identity (login, roles, Patient or Practitioner Registry)
+        - label: Service Registry (switch, event bus)
+        - label: File
+        - label: Notification
+        - label: Payment
+        - label: Audit & Consent
+  - type: textarea
+    id: events
+    attributes:
+      label: Events
+      description: Events it publishes and events it consumes.
+      placeholder: |
+        Publishes: practitioner.licensed
+        Consumes: exam.result.published
+  - type: textarea
+    id: docs
+    attributes:
+      label: Documents
+      description: Links to requirements.md, openapi.yaml, data-model.md and integration.md.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How we know the service is done. One checkbox per criterion.
+      placeholder: |
+        - [ ] A practitioner can apply, pay the fee and track the status
+        - [ ] An approved practitioner appears in the Practitioner Registry
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: Open questions
+      description: Anything still to be decided, and who decides it.

@@ -1,0 +1,73 @@
+name: Bug
+description: Something in an InterHealth service does not work as it should.
+title: "[Bug] "
+labels: ["bug"]
+# projects: ["ORG-NAME/1"]
+body:
+  - type: dropdown
+    id: service
+    attributes:
+      label: Service
+      options:
+        - Identity
+        - Service Registry
+        - File
+        - Notification
+        - Payment
+        - Audit & Consent
+        - Licensing
+        - Recruitment
+        - Examination
+        - Education
+        - EMR
+        - Shell
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment
+      options:
+        - Dev
+        - Staging
+        - Production
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: "P0: blocks work or users. P1: important, has a workaround. P2: minor."
+      options:
+        - P0
+        - P1
+        - P2
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should have happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Log in as ...
+        2. Go to ...
+        3. Click ...
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or logs
+      description: Paste or drag them in. Remove any personal data first.

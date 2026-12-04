@@ -1,0 +1,73 @@
+name: Task
+description: One piece of work under a service's requirement issue (a sub-issue).
+title: "[Task] "
+labels: ["task"]
+# projects: ["ORG-NAME/1"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        After creating the task, add it as a sub-issue of its service's requirement issue. Tasks bigger than 3 days should be split.
+  - type: input
+    id: parent
+    attributes:
+      label: Requirement issue
+      description: The parent requirement issue, e.g. #12.
+      placeholder: "#"
+    validations:
+      required: true
+  - type: dropdown
+    id: service
+    attributes:
+      label: Service
+      options:
+        - Identity
+        - Service Registry
+        - File
+        - Notification
+        - Payment
+        - Audit & Consent
+        - Licensing
+        - Recruitment
+        - Examination
+        - Education
+        - EMR
+        - Shell
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of work
+      options:
+        - Back end
+        - Front end
+        - Database
+        - Integration
+        - Testing
+        - Documentation
+        - DevOps
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What to do
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: Done when
+      description: One checkbox per condition.
+      placeholder: |
+        - [ ] Endpoint matches the API contract
+        - [ ] Tests written and passing
+        - [ ] Deployed to dev
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Links to designs, contracts or related issues.
